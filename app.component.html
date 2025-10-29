@@ -1,0 +1,101 @@
+
+
+<nav class="navbar">
+  <ul class="main-nav">
+    <li><a href="">HOME</a></li>
+    <li><a href="">FORMS</a></li>
+    <li><a href="">ABOUT US</a></li>
+    <li class="push"><a href="">CONTACT US</a></li>
+  </ul>
+</nav>  
+
+<div class="page">
+  <h1 class="page-title" style="font-weight: bolder;">STUDENT FORM </h1>
+
+  <section class="card">
+    <h2 class="card-title">Add Student Details</h2>
+
+    <div class="form-grid">
+      <form [formGroup]="StudentForm" (ngSubmit)="onSubmit( )">
+        <div class="form-field" style="margin-top: 5px;">
+          <label for="name">Name</label>
+          <input id="name" type="text" formControlName="name" placeholder="Enter full name" style="padding: 10px;" />
+          <div style="padding: 5px;;" *ngIf="StudentForm.get('name')?.invalid && StudentForm.get('name')?.touched">
+            <small *ngIf="StudentForm.get('name')?.hasError('required')" style="margin-bottom: 5px; color: rgb(255, 255, 255);">Name is required</small>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top: 5px;">
+          <label for="email" >Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="name@example.com" />
+          <div *ngIf="StudentForm.get('email')?.invalid && StudentForm.get('email')?.touched">
+            <small *ngIf="StudentForm.get('email')?.hasError('required')" style="color: rgb(255, 255, 255); margin-bottom: 5px;">Email is required</small>
+            <small *ngIf="StudentForm.get('email')?.hasError('email')" style="color: rgb(255, 255, 255); font-weight: 700; margin-bottom: 5px; font-family: Poppins, poppins, system-ui, -apple-system, sans-serif';">Invalid email format</small>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top: 5px;">
+          <label for="dob">Date of Birth</label>
+          <input style="padding: 10px; border: 1.5px solid white; border-radius: 5px; background-color: rgb(53, 53, 53); color: white; font-weight: 700; font-family: poppins, system-ui, -apple-system, sans-serif;" id="dob" type="date" formControlName="dob" />
+          <div *ngIf="StudentForm.get('dob')?.invalid && StudentForm.get('dob')?.touched">
+            <small *ngIf="StudentForm.get('dob')?.hasError('required')" style="color: rgb(255, 255, 255);">Date of Birth is required</small>
+            <small *ngIf="StudentForm.get('dob')?.hasError('underage')" style="color: rgb(255, 255, 255);">Age must be 18 or above</small>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top: 5px;">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" formControlName="phone" placeholder="e.g. +91 98XXXXXXXX" />
+          <div *ngIf="StudentForm.get('phone')?.invalid && StudentForm.get('phone')?.touched">
+            <small *ngIf="StudentForm.get('phone')?.hasError('required')" style="color: rgb(255, 255, 255);">Phone number is required</small>
+            <small *ngIf="StudentForm.get('phone')?.hasError('pattern')" style="color: rgb(255, 255, 255);">Invalid phone number format</small>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-top: 5px;">
+          <label for="standard">Standard</label>
+          <input id="standard" type="text" formControlName="standard" placeholder="Vth Standard" />
+          <div *ngIf="StudentForm.get('standard')?.invalid && StudentForm.get('standard')?.touched">
+            <small *ngIf="StudentForm.get('standard')?.hasError('required')" style="color: rgb(255, 255, 255);">Standard is required</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" [disabled]="StudentForm.invalid">Submit</button>
+          <button class="btn" type="button" (click)="onReset()">Reset</button>
+        </div>
+      </form>
+
+    <section class="card">
+      <h2 class="card-title">Student Records</h2>
+      <div class="table-wrapper">
+        <table class="table" width="100%" style="border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="border-top-left-radius: 10px;">Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Standard</th>
+              <th style="border-top-right-radius: 10px;">Phone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of studentRecords">
+              <td>{{ student.name }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.dob ? (getAge(student.dob) + ' years') : '' }}</td>
+              <td>{{ student.standard }}</td>
+              <td>{{ student.phone }}</td>
+            </tr>
+            <tr *ngIf="studentRecords.length === 0">
+              <td colspan="5" class="empty" style="background-color: antiquewhite;">No records yet. Enter the details above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-btn" style="gap: 10px; display: flex; margin-top: 10px;">
+        <button class="btn-clear" type="button" (click)="onClear()">Clear Table</button>
+        <button class="btn success" type="button" (click)="onEdit()">Edit Table</button>
+      </div>
+    </section>
+    </div>
